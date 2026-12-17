@@ -1,0 +1,46 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --locked
+
+  # Drives a real browser on a fake screen.
+  linux-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y xvfb xauth openbox at-spi2-core scrot
+      - run: cargo build --locked
+      - run: WEBTREE_SHOT=firefox.png test/headless.sh target/debug/webtree firefox firefox
+      - if: success() || failure()
+        run: WEBTREE_SHOT=chrome.png test/headless.sh target/debug/webtree chrome google-chrome --no-first-run
+      # A picture of the fake screen from a failed run.
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-screens
+          path: "*.png"
+
+  # Drives Chrome on the runner's real desktop.
+  windows-e2e:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --locked
+      - shell: bash
+        run: |
+          "/c/Program Files/Google/Chrome/Application/chrome.exe" --force-renderer-accessibility --no-first-run "file:///$(cygpath -m "$PWD")/test/one.html" &
+          sleep 10
+          sh test/e2e.sh target/debug/webtree.exe chrome
+      # What Windows reports for the Chrome window, to compare with what webtree read.
+      - if: failure()
+        shell: powershell
+        run: test\uia-dump.ps1
