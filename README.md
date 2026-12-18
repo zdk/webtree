@@ -28,16 +28,23 @@ The page in the demo becomes this folder:
 
 ## Install
 
+On macOS, with Homebrew:
+
+    brew install zdk/tools/webtree
+
+On any OS, by hand:
+
 1. Download the file for your OS from the [releases page](https://github.com/zdk/webtree/releases).
 2. Unpack it and move `webtree` to a folder on your `PATH`.
 
        tar xzf webtree-*.tar.gz
        sudo mv webtree /usr/local/bin/
 
-3. Set up your OS once.
-   - macOS: the first run opens System Settings > Privacy & Security > Accessibility. Turn on your terminal app there.
-   - Linux: install `at-spi2-core`. The first run turns on the desktop's accessibility setting, so restart Chrome once if it was open.
-   - Windows: nothing to do.
+Then set up your OS once.
+
+- macOS: the first run opens System Settings > Privacy & Security > Accessibility. Turn on your terminal app there.
+- Linux: install `at-spi2-core`. The first run turns on the desktop's accessibility setting, so restart Chrome once if it was open.
+- Windows: nothing to do.
 
 If macOS blocks the file, run `xattr -d com.apple.quarantine /usr/local/bin/webtree`.
 If you have Rust, you can build from this folder instead: `cargo install --path .`
