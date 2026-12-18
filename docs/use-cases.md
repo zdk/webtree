@@ -17,7 +17,14 @@ The agent runs two commands and has the page as text.
 
 It can then act with `webtree click`, for example to press Retry.
 
-Tell the agent about webtree once. One line in its instruction file is enough:
+Tell the agent about webtree once.
+For Claude Code, install the skill. It tells the agent when to reach for webtree.
+
+    mkdir -p ~/.claude/skills/webtree
+    curl -fsSL https://raw.githubusercontent.com/zdk/webtree/main/skills/webtree/SKILL.md \
+      -o ~/.claude/skills/webtree/SKILL.md
+
+For any other agent, one line in its instruction file is enough:
 
     To read or click in my browser tab, run `webtree chrome`, then read ~/web/README.
 
