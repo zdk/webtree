@@ -53,7 +53,14 @@ The page in the demo becomes this folder:
        webtree click ~/web/main/login_form/sign_in_btn
 
 That is the whole flow. The rest is optional:
-[Good to know](#good-to-know) · [More commands](#more-commands) · [Other browsers](#other-browsers) · [Other ways to install](#other-ways-to-install) · [Limits](#limits)
+[Use cases](#use-cases) · [Good to know](#good-to-know) · [More commands](#more-commands) · [Other browsers](#other-browsers) · [Other ways to install](#other-ways-to-install) · [Limits](#limits)
+
+## Use cases
+
+The main one: let a terminal agent, such as Claude Code or pi, read the tab you are looking at.
+The page can be behind a login, because webtree uses the browser you already have open.
+
+[More use cases](docs/use-cases.md) covers agents, shell scripts and accessibility checks.
 
 ## Good to know
 
